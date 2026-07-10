@@ -1,66 +1,271 @@
 # NariGuard
 
-## The Idea
-NariGuard is an intelligent personal safety ecosystem designed specifically for women, addressing **Track 1 — SafeSphere: Tech for Women's Safety & Security Solutions**. In moments of distress, every second counts, and traditional methods of unlocking a phone or typing a message fall short. NariGuard bridges this gap by offering a comprehensive, highly responsive platform providing personal safety, emergency response, anonymous harassment reporting, safe navigation, and community-driven safety networks. By combining hands-free automation with crowd-sourced and location-aware spatial intelligence, NariGuard transforms passive smartphones into proactive safety shields.
+## 🚨 The Idea
+
+**NariGuard** is an intelligent personal safety platform designed specifically for women as a solution for **Track 1 – SafeSphere: Tech for Women's Safety & Security**.
+
+In emergencies, every second matters. Unlocking a phone, searching for an app, or typing a message can waste valuable time. NariGuard eliminates these delays with **hands-free emergency assistance**, **automatic safety monitoring**, **anonymous incident reporting**, **safe navigation**, and a **community-powered safety network**.
+
+By combining voice activation, real-time location tracking, automation, and crowd-sourced safety data, NariGuard transforms an ordinary smartphone into a proactive personal safety companion.
 
 ---
 
-## Important Links
-* **Live Deployment Link:** [https://nariguard.vercel.app](https://nariguard.vercel.app)
-* **Demo Video Link:** [https://youtube.com/watch?v=nariguard-demo]
+# 🔗 Important Links
+
+* **Live Demo:** [https://nariguard.vercel.app](https://nariguard.vercel.app)
+* **Demo Video:** [https://youtube.com/watch?v=nariguard-demo](https://youtube.com/watch?v=nariguard-demo)
 
 ---
 
-## Features
+# ✨ Features
 
-### 1. Hands-Free Emergency Response (Core SOS Flow)
-* **Voice-Activated Trigger:** Uses the Web Speech API to continuously listen for the vocalized safe-word "HELP", executing instantly without requiring the user to open or unlock their phone.
-* **One-Tap Manual Override:** Provides an instant manual activation button for silent or high-risk situations where vocalizing help isn't safe.
-* **Multi-Channel Parallel Alerting:** Leverages the Twilio API to simultaneously initiate phone calls (delivering a synthetic spoken distress message) and dispatch SMS texts embedded with live Google Maps tracking links to all registered emergency contacts.
-* **Proof of Dispatch:** Displays a live confirmation matrix indicating exactly which contacts were reached successfully, eliminating uncertainty during high-stress scenarios.
+## 1. Hands-Free Emergency SOS
 
-### 2. Proactive Geofencing Security
-* **Automated Telemetry:** Utilizing `navigator.geolocation.watchPosition()`, the app continuously calculates real-time displacement from the user's pre-configured home base or predefined coordinates.
-* **Automated SOS Dispatch:** If the user exits their designated "Safe Zone" radius, the application automatically initiates the multi-channel SOS sequence without manual intervention.
+When a user is in danger, NariGuard can trigger an emergency response instantly.
 
-### 3. Anonymous Harassment Reporting
-* **Incident Documentation:** A secure, multi-step intake wizard capturing the time, precise auto-captured GPS coordinates, classification of the threat, and text description.
-* **Privacy Safeguards:** Incorporates an "Anonymous" toggle which scrubs any relational User ID or identifying metadata from the database collection before submission.
+### 🎤 Voice Activation
 
-### 4. Nearby Safe Havens Navigation Overlay
-* **Spatial Crowdsourcing:** Programmatically queries the open-source Overpass API (OpenStreetMap) dynamically relative to the user's current GPS position.
-* **Geospatial Mapping:** Generates interactive markers pinpointing verified institutional sanctuaries, such as police stations and hospitals, on an embedded visual map layer.
+* Continuously listens for the emergency keyword **"HELP"** using the **Web Speech API**.
+* Works without requiring the user to unlock or navigate the phone.
 
-### 5. Public Safety Feed (Community Network)
-* **Anonymized Aggregation:** Exposes a read-only, geo-fenced GET endpoint compiling localized harassment data.
-* **Hyper-local Awareness:** Displays contextual indicators (e.g., *"3 incidents reported near your vicinity this week"*) to mobilize community-driven safety awareness.
+### 👆 One-Tap SOS
 
-### 6. De-escalation Ringtone Simulation (Fake Call)
-* **Frontend Execution:** Simulates a realistic native incoming phone call interface with configurable caller IDs combined with HTML5 `<audio>` ringtone playback to serve as a plausible tool for non-violent social de-escalation.
+* Manual emergency button for situations where speaking isn't safe.
 
----
+### 📞 Multi-Channel Emergency Alerts
 
-## Tech Stack & Tools
-* **Frontend:** React 18+, Vite, React Router, Tailwind CSS / Custom Glassmorphic CSS
-* **Backend:** Node.js, Express.js
-* **Database:** MongoDB Atlas, Mongoose ODM
-* **APIs & Protocols:** Twilio API (Voice & SMS), OpenStreetMap Overpass API, Web Speech API, HTML5 Geolocation API
-* **Deployment & Infrastructure:** Vercel (Frontend), Render (Backend)
-* **AI Tools Utilized:** Claude 3.5 Sonnet & OpenAI GPT-4o (Architectural scaffolding, Twilio multi-channel parallel integration logic, and code optimization).
+Using the **Twilio API**, NariGuard simultaneously:
+
+* Places emergency phone calls with a recorded distress message
+* Sends SMS alerts
+* Shares the user's live Google Maps location
+* Notifies every registered emergency contact
+
+### ✅ Delivery Confirmation
+
+Users receive a live status showing:
+
+* Which contacts received the SMS
+* Which calls were successfully placed
+* Failed deliveries (if any)
+
+This removes uncertainty during emergencies.
 
 ---
 
-## Documentation
+## 2. Smart Geofencing
 
-### Architectural Workflow & System Blueprint
-NariGuard is structured around a classic decoupled client-server architecture designed to prioritize high availability and minimal latency:
+NariGuard can automatically detect when a user leaves a predefined safe area.
 
-1. **The Client Tier (React 18 + Vite):** Maintains background execution threads using standard Web APIs. The `Gpstracker.jsx` component implements the `SpeechRecognition` listener to intercept voice triggers, alongside `watchPosition()` to stream continuous coordinate strings.
-2. **The Server Tier (Express.js on Node.js):** Coordinates authorization protocols (JWT-secured sessions, Google Identity Services) and exposed REST endpoints (`/api/sos`, `/api/reports`). 
-3. **The Messaging Layer (Twilio Integration):** When the backend receives a POST request to `/api/sos`, it triggers asynchronous, parallelized non-blocking Promise pools via the Twilio SDK to fire voice calls and text alerts concurrently, mitigating the risk of structural bottlenecks.
-4. **Data Layer (MongoDB):** Organizes user profiles, emergency contacts with assigned discrete priority bands (High/Medium/Low), and an indexed `Harassment Report Collection` optimized for lightweight spatial range queries.
+Using the **HTML5 Geolocation API (`watchPosition`)**, the app:
 
-### AI Integration & Coordination Summary
-AI tooling was deeply integrated during the 36-hour hackathon execution cycle:
-* **Feature Synthesis:** Used for structural drafting of the asynchronous Twilio parallel routing matrix, ensuring that a lagging or failed network request to one contact wouldn't delay the remainder of the pipeline.
-* **Boilerplate Reduction:** Prompts were systematically orchestrated to rapidly scaffold Mongoose data modeling definitions for the anonymous reporting feature, significantly lowering time-to-market and freeing allocation towards robust manual edge-case verification testing.
+* Continuously tracks the user's location
+* Compares it with a predefined Safe Zone
+* Automatically triggers the SOS system if the user exits the configured radius
+
+No manual action is required.
+
+---
+
+## 3. Anonymous Harassment Reporting
+
+Users can securely report incidents while protecting their identity.
+
+Each report includes:
+
+* Time of incident
+* GPS location
+* Incident category
+* Description
+
+An **Anonymous Mode** removes all personally identifiable information before storing the report in the database.
+
+---
+
+## 4. Nearby Safe Places
+
+NariGuard helps users quickly locate safe public facilities nearby.
+
+Using the **OpenStreetMap Overpass API**, it displays nearby:
+
+* 🚓 Police Stations
+* 🏥 Hospitals
+
+These locations are shown as interactive map markers based on the user's current GPS location.
+
+---
+
+## 5. Community Safety Feed
+
+Anonymous reports contribute to a community-driven safety network.
+
+The application displays localized safety information such as:
+
+> "3 incidents reported near your location this week."
+
+This helps users stay informed about potentially unsafe areas before traveling.
+
+---
+
+## 6. Fake Incoming Call
+
+For uncomfortable or potentially unsafe social situations, NariGuard can simulate a realistic incoming phone call.
+
+Features include:
+
+* Realistic incoming call screen
+* Custom caller name
+* Authentic ringtone playback
+
+This provides a discreet way to leave uncomfortable situations without confrontation.
+
+---
+
+# 🛠 Tech Stack
+
+### Frontend
+
+* React 18
+* Vite
+* React Router
+* Tailwind CSS
+* Custom Glassmorphism UI
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB Atlas
+* Mongoose ODM
+
+### APIs & Web Technologies
+
+* Twilio API (Voice + SMS)
+* OpenStreetMap Overpass API
+* Web Speech API
+* HTML5 Geolocation API
+
+### Deployment
+
+* Vercel (Frontend)
+* Render (Backend)
+
+### AI Tools
+
+* Claude 3.5 Sonnet
+* OpenAI GPT-4o
+
+Used for:
+
+* Architecture planning
+* Twilio integration logic
+* Code optimization
+* Rapid backend scaffolding
+
+---
+
+# 🏗 System Architecture
+
+NariGuard follows a **decoupled client-server architecture** designed for reliability, scalability, and low response time.
+
+### Client (React + Vite)
+
+Responsible for:
+
+* Voice keyword detection
+* Continuous GPS tracking
+* User interface
+* Map rendering
+* SOS activation
+
+The application continuously runs:
+
+* Speech Recognition
+* GPS monitoring (`watchPosition()`)
+
+---
+
+### Backend (Node.js + Express)
+
+Handles:
+
+* Authentication
+* REST APIs
+* SOS requests
+* Harassment reports
+* Communication with third-party services
+
+Main endpoints include:
+
+* `/api/sos`
+* `/api/reports`
+
+---
+
+### Messaging Layer (Twilio)
+
+When an SOS request is received:
+
+1. Emergency contacts are fetched.
+2. SMS alerts are sent.
+3. Voice calls are initiated.
+4. All requests execute **in parallel**, ensuring one failed request doesn't delay others.
+
+---
+
+### Database (MongoDB)
+
+Stores:
+
+* User profiles
+* Emergency contacts
+* Safe Zones
+* Anonymous harassment reports
+
+Reports are indexed for efficient location-based searches.
+
+---
+
+# 🤖 AI Integration
+
+AI played a significant role during the 36-hour hackathon.
+
+### Intelligent Feature Design
+
+AI assisted in designing the asynchronous SOS workflow, ensuring:
+
+* Parallel Twilio requests
+* Faster emergency notifications
+* Better fault tolerance
+
+---
+
+### Rapid Development
+
+AI accelerated development by generating:
+
+* Express route templates
+* MongoDB/Mongoose schemas
+* Backend boilerplate
+* API integration patterns
+
+This reduced development time, allowing the team to focus on testing, optimization, and improving user experience.
+
+---
+
+# 🌟 Why NariGuard?
+
+Unlike traditional emergency apps that rely solely on manual interaction, NariGuard provides a **proactive safety ecosystem** by combining:
+
+* 🎤 Hands-free voice activation
+* 📍 Automatic geofencing alerts
+* 📞 Instant multi-channel SOS notifications
+* 🗺 Nearby safe-place navigation
+* 🛡 Anonymous incident reporting
+* 🤝 Community-driven safety awareness
+* 📲 Fake call simulation for de-escalation
+
+Together, these features create a comprehensive, intelligent, and responsive safety solution designed to protect women before, during, and after emergency situations.
